@@ -101,6 +101,9 @@ public class TomcatHelper {
 		}
 		
 		ArrayList<Problem> arr=new ArrayList<>();
+		if(set.contains("..")){
+			return arr;
+		}
 		File s=new File(getConfig().path+"/problems/"+set);
 		if(!s.exists()){
 			return arr;
@@ -128,9 +131,15 @@ public class TomcatHelper {
 		}
 	}
 	public static String getProblemPath(String set, String id) {
+		if(set.contains("..")||id.contains("..")){
+			throw new IllegalArgumentException("Invalid set or id");
+		}
 		return getConfig().path+"/problems/"+set+"/"+id;
 	}
-	public static Problemset getProblemset(String set) {	
+	public static Problemset getProblemset(String set) {
+		if(set.contains("..")){
+			throw new IllegalArgumentException("Invalid set or id");
+		}
 		return gs.fromJson(FileUtil.readFile(getConfig().path+"/problems/"+set+"/problemset.json"), Problemset.class);
 	}
 	

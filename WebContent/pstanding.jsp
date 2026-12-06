@@ -48,9 +48,9 @@
 	
 	
 	renSize=Math.max(1,renSize);
-	
-	StandingTable st=FileUtil.readStandingTable(TomcatHelper.getConfig().path+"/cache/"+pid);
+
 	Problemset ps=TomcatHelper.getProblemset(pid);
+	StandingTable st=FileUtil.readStandingTable(TomcatHelper.getConfig().path+"/cache/"+pid);
 	
 	if(ps==null){
 		out.println("Cannot find given problemset");

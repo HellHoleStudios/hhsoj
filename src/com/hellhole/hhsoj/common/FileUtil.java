@@ -19,6 +19,9 @@ public class FileUtil {
 	public static final int BLOCK_SIZE=1024*1024;
 	
 	public static String readFile(String path){
+		if(path.contains("..")){
+			return null;
+		}
 		try{
 			BufferedReader br=new BufferedReader(new InputStreamReader(new FileInputStream(path),"utf-8"));
 			StringBuilder sb=new StringBuilder();
@@ -35,6 +38,9 @@ public class FileUtil {
 	}
 	
 	public static boolean writeFile(String path,String content){
+		if(path.contains("..")){
+			return false;
+		}
 		try{
 			PrintWriter pw=new PrintWriter(path);
 			pw.println(content);
